@@ -57,6 +57,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.arteva.folkarts.R
+import com.arteva.folkarts.data.DailyFactCatalog
 import com.arteva.folkarts.ui.theme.ArtevaSpacing
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
 import com.arteva.folkarts.ui.theme.ResponsiveContainer
@@ -109,38 +110,7 @@ private val learningLessons = listOf(
     )
 )
 
-private val cultureFacts = listOf(
-    CultureFact(
-        tag = "KOLAM • TAMIL NADU",
-        fact = "Kolam designs feed ants and sparrows every morning.",
-        detail = "Traditional kolam is drawn with dry rice flour rather than chalk so it becomes both welcoming art and a tiny daily offering to small creatures."
-    ),
-    CultureFact(
-        tag = "DHOKRA • ODISHA & BASTAR",
-        fact = "No two Dhokra sculptures can ever be identical.",
-        detail = "Because the outer river-clay mold must be broken open to remove the cooled brass figure, every piece is literally one of a kind."
-    ),
-    CultureFact(
-        tag = "MADHUBANI • BIHAR",
-        fact = "Artists fill every empty gap in a Madhubani painting.",
-        detail = "Blank space is avoided using flowers, birds, dots, and geometric borders—symbolizing abundance, harmony, and completeness."
-    ),
-    CultureFact(
-        tag = "WARLI • MAHARASHTRA",
-        fact = "Warli uses just three basic shapes for the whole world.",
-        detail = "Circles represent the sun and moon, triangles stand for mountains and trees, and squares symbolize sacred land enclosures."
-    ),
-    CultureFact(
-        tag = "KALAMKARI • ANDHRA PRADESH",
-        fact = "A single Kalamkari cloth can take over 20 steps to dye.",
-        detail = "It involves buffalo-milk soaking, burnt tamarind sketching, natural boiling baths, and repeated river washing so colours bond permanently."
-    ),
-    CultureFact(
-        tag = "THAPPATTAM • TAMIL NADU",
-        fact = "The circular parai drum is warmed near fire before playing.",
-        detail = "Gentle heat tightens the natural drumhead so its crisp, resonant beat can carry across open village grounds during festivals."
-    )
-)
+private val cultureFacts get() = DailyFactCatalog.facts
 
 private val glossaryTerms = listOf(
     GlossaryTerm("Pulli", "Tamil Nadu", "The symmetrical grid of dots drawn as the foundation for a traditional Kolam."),
@@ -157,7 +127,7 @@ fun LearnSectionPreviewCard(
 ) {
     val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
-    val featuredFact = remember { cultureFacts.first() }
+    val featuredFact = remember { DailyFactCatalog.factForToday() }
 
     Card(
         modifier = Modifier
