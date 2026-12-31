@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Primed crimson scroll canvas -->
+    <path android:fillColor="#8C2F23" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M18,16h284v148h-284z" />
+    <!-- Double floral Pattachitra border -->
+    <path android:strokeColor="#2B1D14" android:strokeWidth="3" android:fillColor="#00000000" android:pathData="M22,20h276v140h-276z" />
+    <path android:strokeColor="#C9922E" android:strokeWidth="2.5" android:fillColor="#00000000" android:pathData="M30,28h260v124h-260z" />
+    <path android:fillColor="#A63A2B" android:pathData="M38,36h244v108h-244z" />
+    <!-- Ornate central lotus medallion -->
+    <path android:fillColor="#F2D28B" android:pathData="M160,44 L196,90 L160,136 L124,90 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M160,56 A34,34 0 1,1 159.9,56 Z" />
+    <path android:fillColor="#C9922E" android:pathData="M160,64 L182,90 L160,116 L138,90 Z" />
+    <path android:fillColor="#2B1D14" android:pathData="M160,78 A12,12 0 1,1 159.9,78 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M160,84 A6,6 0 1,1 159.9,84 Z" />
+    <!-- Flanking temple arches -->
+    <path android:strokeColor="#F2D28B" android:strokeWidth="2.2" android:fillColor="#00000000"
+        android:pathData="M62,130 L62,76 Q84,48 106,76 L106,130 Z" />
+    <path android:fillColor="#F2D28B" android:pathData="M84,82 A10,10 0 1,1 83.9,82 Z" />
+    <path android:strokeColor="#F2D28B" android:strokeWidth="2.2" android:fillColor="#00000000"
+        android:pathData="M214,130 L214,76 Q236,48 258,76 L258,130 Z" />
+    <path android:fillColor="#F2D28B" android:pathData="M236,82 A10,10 0 1,1 235.9,82 Z" />
+</vector>

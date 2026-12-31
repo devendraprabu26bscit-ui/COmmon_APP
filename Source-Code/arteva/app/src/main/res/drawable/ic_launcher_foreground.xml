@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Subtle antique-gold outer halo ring -->
+    <path
+        android:strokeColor="#F2D28B"
+        android:strokeWidth="1.6"
+        android:strokeAlpha="0.65"
+        android:fillColor="#00000000"
+        android:pathData="M54,22 A32,32 0 1,1 53.9,22 Z" />
+    <!-- Outer cream lotus diamond -->
+    <path
+        android:fillColor="#FFF6E6"
+        android:pathData="M54,28 L75,54 L54,80 L33,54 Z" />
+    <!-- Middle antique-gold diamond -->
+    <path
+        android:fillColor="#C9922E"
+        android:pathData="M54,36 L67,54 L54,72 L41,54 Z" />
+    <!-- Inner espresso clay diamond -->
+    <path
+        android:fillColor="#2B1D14"
+        android:pathData="M54,44 L60,54 L54,64 L48,54 Z" />
+    <!-- Cardinal dots -->
+    <path android:fillColor="#FFF6E6" android:pathData="M54,20 A2.2,2.2 0 1,1 53.9,20 Z M54,88 A2.2,2.2 0 1,1 53.9,88 Z" />
+    <path android:fillColor="#F2D28B" android:pathData="M26,54 A2,2 0 1,1 25.9,54 Z M82,54 A2,2 0 1,1 81.9,54 Z" />
+</vector>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Mud ochre terracotta wall backdrop -->
+    <path android:fillColor="#A63F26" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#8C321C" android:pathData="M0,128 Q80,112 160,128 T320,122 L320,180 L0,180 Z" />
+    <!-- Geometric Warli border -->
+    <path android:strokeColor="#FBF3E4" android:strokeWidth="2" android:pathData="M12,12h296v156h-296z" />
+    <path android:strokeColor="#F2D28B" android:strokeWidth="1.2" android:pathData="M18,18h284v144h-284z" />
+    <!-- Tarpa dance circle -->
+    <path android:strokeColor="#FBF3E4" android:strokeWidth="2.2" android:fillColor="#00000000"
+        android:pathData="M160,40 A50,50 0 1,1 159.9,40 Z" />
+    <!-- Stylized geometric dancer silhouettes (double triangles) -->
+    <path android:fillColor="#FBF3E4" android:pathData="M160,52 l-7,12 h14 z M160,64 l-7,12 h14 z" />
+    <path android:fillColor="#FBF3E4" android:pathData="M196,68 l-7,12 h14 z M196,80 l-7,12 h14 z" />
+    <path android:fillColor="#FBF3E4" android:pathData="M196,104 l-7,12 h14 z M196,116 l-7,12 h14 z" />
+    <path android:fillColor="#FBF3E4" android:pathData="M124,68 l-7,12 h14 z M124,80 l-7,12 h14 z" />
+    <path android:fillColor="#FBF3E4" android:pathData="M124,104 l-7,12 h14 z M124,116 l-7,12 h14 z" />
+    <!-- Center musician dot & sun -->
+    <path android:fillColor="#F2D28B" android:pathData="M160,82 A8,8 0 1,1 159.9,82 Z" />
+    <path android:fillColor="#FBF3E4" android:pathData="M160,90 l-8,14 h16 z M160,104 l-8,14 h16 z" />
+    <!-- Flanking Warli trees -->
+    <path android:strokeColor="#FBF3E4" android:strokeWidth="2" android:pathData="M56,144 L56,64" />
+    <path android:fillColor="#FBF3E4" android:pathData="M56,48 l-18,22 h36 z M56,64 l-22,26 h44 z M56,82 l-26,30 h52 z" />
+    <path android:strokeColor="#FBF3E4" android:strokeWidth="2" android:pathData="M264,144 L264,64" />
+    <path android:fillColor="#FBF3E4" android:pathData="M264,48 l-18,22 h36 z M264,64 l-22,26 h44 z M264,82 l-26,30 h52 z" />
+    <!-- Sun & moon -->
+    <path android:fillColor="#F2D28B" android:pathData="M96,34 A9,9 0 1,1 95.9,34 Z" />
+    <path android:fillColor="#FBF3E4" android:pathData="M224,36 A7,7 0 1,1 223.9,36 Z" />
+</vector>

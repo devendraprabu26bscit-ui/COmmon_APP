@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Sunset forest-green & cream heritage backdrop -->
+    <path android:fillColor="#2D5E4E" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#C9922E" android:fillAlpha="0.30" android:pathData="M0,124 Q160,96 320,124 L320,180 L0,180 Z" />
+    <!-- Flowing synchronized silk kerchief arcs (Oyilattam) -->
+    <path android:strokeColor="#FAF0DC" android:strokeWidth="5" android:fillColor="#00000000"
+        android:pathData="M24,96 Q68,36 112,96 T200,96 T296,96" />
+    <path android:strokeColor="#F2D28B" android:strokeWidth="3.5" android:fillColor="#00000000"
+        android:pathData="M24,112 Q68,52 112,112 T200,112 T296,112" />
+    <!-- Three synchronized dancer silhouettes -->
+    <path android:fillColor="#B84A2F" android:pathData="M88,52 A10,10 0 1,1 87.9,52 Z M88,70 L70,136 L106,136 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M160,42 A11,11 0 1,1 159.9,42 Z M160,62 L140,138 L180,138 Z" />
+    <path android:fillColor="#E0A43E" android:pathData="M232,52 A10,10 0 1,1 231.9,52 Z M232,70 L214,136 L250,136 Z" />
+    <!-- Silk scarf flourishes -->
+    <path android:fillColor="#E0A43E" android:pathData="M62,76 Q44,60 54,48 Q72,62 62,76 Z" />
+    <path android:fillColor="#B84A2F" android:pathData="M190,68 Q208,48 198,38 Q182,52 190,68 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M258,76 Q278,58 268,46 Q250,62 258,76 Z" />
+</vector>

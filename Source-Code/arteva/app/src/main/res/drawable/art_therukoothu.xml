@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Dusk festival night backdrop -->
+    <path android:fillColor="#2B1D14" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#9A6C17" android:fillAlpha="0.35" android:pathData="M160,12 A96,96 0 1,1 159.9,12 Z" />
+    <!-- Ornate golden kireedam crown silhouette -->
+    <path android:fillColor="#E0A43E" android:pathData="M126,96 L112,56 L140,68 L160,26 L180,68 L208,56 L194,96 Z" />
+    <path android:fillColor="#B84A2F" android:pathData="M144,64 L160,38 L176,64 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M160,52 A6,6 0 1,1 159.9,52 Z" />
+    <!-- Crown base band & expressive painted mask -->
+    <path android:fillColor="#FAF0DC" android:pathData="M124,92 h72 v10 h-72 z" />
+    <path android:fillColor="#B84A2F" android:pathData="M132,102 h56 c0,30 -12,48 -28,48 c-16,0 -28,-18 -28,-48 z" />
+    <path android:fillColor="#2B1D14" android:pathData="M140,116 Q148,110 156,116 M164,116 Q172,110 180,116" android:strokeColor="#FAF0DC" android:strokeWidth="2.5" />
+    <path android:fillColor="#F2D28B" android:pathData="M144,122 A4,4 0 1,1 143.9,122 Z M176,122 A4,4 0 1,1 175.9,122 Z" />
+    <!-- Mirror-work shoulder flares -->
+    <path android:fillColor="#C9922E" android:pathData="M90,152 Q112,116 130,136 L124,162 Z M230,152 Q208,116 190,136 L196,162 Z" />
+    <path android:strokeColor="#F2D28B" android:strokeWidth="1.5" android:fillColor="#00000000"
+        android:pathData="M34,90 A126,126 0 0,1 286,90" />
+</vector>

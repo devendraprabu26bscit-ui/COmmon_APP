@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Warm terracotta courtyard floor -->
+    <path android:fillColor="#8C3D28" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#6B2B1B" android:pathData="M0,0h320v180h-320z" android:fillAlpha="0.28" />
+    <!-- Outer rice-flour lotus kolam -->
+    <path android:strokeColor="#FFF6E6" android:strokeWidth="2.6" android:fillColor="#00000000"
+        android:pathData="M160,18 C192,48 212,68 232,90 C212,112 192,132 160,162 C128,132 108,112 88,90 C108,68 128,48 160,18 Z" />
+    <path android:strokeColor="#FFF6E6" android:strokeWidth="2.6" android:fillColor="#00000000"
+        android:pathData="M108,38 C142,38 178,38 212,38 C212,72 212,108 212,142 C178,142 142,142 108,142 C108,108 108,72 108,38 Z" />
+    <!-- Inner sikku woven circle -->
+    <path android:strokeColor="#F2D28B" android:strokeWidth="2.2" android:fillColor="#00000000"
+        android:pathData="M160,50 A40,40 0 1,1 159.9,50 Z" />
+    <path android:fillColor="#FFF6E6" android:pathData="M160,64 L186,90 L160,116 L134,90 Z" />
+    <path android:fillColor="#C9922E" android:pathData="M160,76 A14,14 0 1,1 159.9,76 Z" />
+    <path android:fillColor="#FFF6E6" android:pathData="M160,84 A6,6 0 1,1 159.9,84 Z" />
+    <!-- Pulli dots -->
+    <path android:fillColor="#FFF6E6" android:pathData="M126,56 A3,3 0 1,1 125.9,56 Z M194,56 A3,3 0 1,1 193.9,56 Z M126,124 A3,3 0 1,1 125.9,124 Z M194,124 A3,3 0 1,1 193.9,124 Z" />
+    <!-- Small corner brass oil lamps (diyas) -->
+    <path android:fillColor="#C9922E" android:pathData="M34,34 A12,8 0 1,0 58,34 Z M262,34 A12,8 0 1,0 286,34 Z M34,146 A12,8 0 1,0 58,146 Z M262,146 A12,8 0 1,0 286,146 Z" />
+    <path android:fillColor="#FFE599" android:pathData="M46,20 L50,30 L42,30 Z M274,20 L278,30 L270,30 Z M46,132 L50,142 L42,142 Z M274,132 L278,142 L270,142 Z" />
+</vector>
