@@ -4,6 +4,28 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [58a8402] - 2026-12-31 13:05:00 IST
+
+- **Progression**: `a95a8d8` --> `58a8402`
+- **Old Commit Hash**: `a95a8d8`
+- **New Commit Hash**: `58a8402`
+- **Timestamp (IST)**: `2026-12-31 13:05:00 IST`
+- **Commit Message**: `feat(arteva): build complete Kotlin Compose folk arts app (v1.0.0)`
+
+### Progression Summary
+Built the complete ARTEVA Kotlin + Jetpack Compose Android app (com.arteva.folkarts, v1.0.0) in Source-Code/arteva/ with an earthy terracotta, cream, brown, and antique-gold Material 3 theme.
+Added animated splash screen, 3-screen onboarding, 4-tab bottom navigation (Home, Explore, Saved, Profile), instant search, and 6-category filtering (Painting, Dance, Music, Crafts, Storytelling, Traditional Performance).
+Curated 12 folk arts including Madhubani, Warli, Pattachitra, Kalamkari, Gond, Dhokra, Channapatna, and 5 Tamil Nadu traditions (Kolam, Therukoothu, Karagattam, Oyilattam, Thappattam) with offline drawable illustrations and short stories.
+Implemented persistent SharedPreferences favorites, learning guide, 8-question quiz with scoring, Profile progress dashboard, Dark/Light/System mode, font scaling, notifications toggle, searchable world-language selector with RTL support, and signed release APK verification.
+
+### Keylogger Report
+setup/keylogger/Windows/logs/2026-12-31__12-00-00.log (3.7 KB) captures the user typing Prompts 10 through 25 in VS Code during this build session.
+It records requests for Tamil Nadu folk arts, local illustrative images, short cultural stories, instant search and category filters, persistent favorites, learning guide, quiz, profile, settings, world languages, responsive polish, bug fixes, and signed release APK generation.
+The newest file, setup/keylogger/Windows/logs/2026-12-31__13-03-01.log (1 byte), has just rotated and is empty.
+All recorded development prompts match the 44 source and asset files committed in Source-Code/arteva/.
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
