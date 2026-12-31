@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [a494bfa] - 2026-12-31 14:30:00 IST
+
+- **Progression**: `5406a08` --> `28710ff` --> `a494bfa`
+- **Old Commit Hash**: `5406a08`
+- **New Commit Hash**: `a494bfa`
+- **Timestamp (IST)**: `2026-12-31 14:30:00 IST`
+- **Commit Message**: `fix(i18n): apply selected language live via localized ConfigurationContext`
+
+### Progression Summary
+Fixed the live language-switching bug where changing language in Profile Settings updated Locale.setDefault() but did not update Android Resources or Compose UI strings.
+Updated MainActivity to create a localized ConfigurationContext via createConfigurationContext and provide it through LocalContext and LocalConfiguration.
+Wired R.string.* lookups through LocalContext across ArtevaApp, ArtevaSavedScreen, ArtevaProfileScreen, ArtevaLearnScreen, and ArtevaQuizScreen so English, Tamil, and Hindi update immediately in the APK.
+Verified all unit tests and rebuilt/signed apk/arteva-1.0.0-signed.apk.
+
+### Keylogger Report
+No new keylogger log entries were needed beyond the ongoing session in setup/keylogger/Windows/logs/2026-12-31__13-03-01.log.
+The user reported that in the installed APK the language was not changing according to Settings.
+This commit fixes live resource resolution and updates the signed APK.
+
+---
+
 ## [5406a08] - 2026-12-31 13:31:00 IST
 
 - **Progression**: `dce8e93` --> `a54a14f` --> `5406a08`
