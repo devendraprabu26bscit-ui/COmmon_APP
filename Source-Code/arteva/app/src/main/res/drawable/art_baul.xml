@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Warm golden-saffron Bengal sunset backdrop -->
+    <path android:fillColor="#8B4D1E" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#C9922E" android:fillAlpha="0.38" android:pathData="M160,26 A64,64 0 1,1 159.9,26 Z" />
+    <!-- Iconic single-string Ektara instrument silhouette -->
+    <path android:fillColor="#F4E2C6" android:pathData="M160,96 A30,30 0 1,1 159.9,96 Z" />
+    <path android:fillColor="#5D4536" android:pathData="M160,104 A22,22 0 1,1 159.9,104 Z" />
+    <path android:strokeColor="#2B1D14" android:strokeWidth="5" android:strokeLineCap="round"
+        android:pathData="M142,102 L142,28 M178,102 L178,28" />
+    <path android:fillColor="#2B1D14" android:pathData="M138,24 h44 v10 h-44 z" />
+    <path android:strokeColor="#FFF6E6" android:strokeWidth="2" android:pathData="M160,34 V136" />
+    <!-- Soft lyrical sound waves -->
+    <path android:strokeColor="#FFF6E6" android:strokeWidth="2" android:strokeAlpha="0.55" android:fillColor="#00000000"
+        android:pathData="M104,58 Q88,90 104,122 M216,58 Q232,90 216,122" />
+    <path android:strokeColor="#F2D28B" android:strokeWidth="1.6" android:strokeAlpha="0.45" android:fillColor="#00000000"
+        android:pathData="M82,48 Q62,90 82,132 M238,48 Q258,90 238,132" />
+</vector>

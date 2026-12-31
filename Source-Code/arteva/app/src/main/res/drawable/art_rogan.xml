@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep Kutch indigo-brown handwoven fabric backdrop -->
+    <path android:fillColor="#232933" android:pathData="M0,0h320v180h-320z" />
+    <!-- Mirrored Rogan Tree of Life painted with thick castor-oil threads -->
+    <path android:strokeColor="#C9922E" android:strokeWidth="4" android:strokeLineCap="round"
+        android:pathData="M160,156 V66" />
+    <path android:strokeColor="#E0A43E" android:strokeWidth="3" android:fillColor="#00000000"
+        android:pathData="M160,126 Q116,112 96,76 M160,126 Q204,112 224,76" />
+    <path android:strokeColor="#FAF0DC" android:strokeWidth="2.6" android:fillColor="#00000000"
+        android:pathData="M160,100 Q124,84 116,52 M160,100 Q196,84 204,52" />
+    <!-- Symmetrical floral medallions -->
+    <path android:fillColor="#B84A2F" android:pathData="M160,34 A18,18 0 1,1 159.9,34 Z" />
+    <path android:fillColor="#F2D28B" android:pathData="M160,44 A8,8 0 1,1 159.9,44 Z" />
+    <path android:fillColor="#2D5E4E" android:pathData="M96,62 A12,12 0 1,1 95.9,62 Z M224,62 A12,12 0 1,1 223.9,62 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M116,42 A8,8 0 1,1 115.9,42 Z M204,42 A8,8 0 1,1 203.9,42 Z" />
+    <path android:fillColor="#B84A2F" android:pathData="M108,130 A9,9 0 1,1 107.9,130 Z M212,130 A9,9 0 1,1 211.9,130 Z" />
+</vector>

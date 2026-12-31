@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Rajasthan Phad crimson-ochre horizontal scroll -->
+    <path android:fillColor="#7D291C" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M14,24h292v132h-292z" />
+    <path android:fillColor="#B84A2F" android:pathData="M22,32h276v116h-276z" />
+    <!-- Story panels divided by gold ornamental lines -->
+    <path android:strokeColor="#F2D28B" android:strokeWidth="2" android:pathData="M114,32 V148 M206,32 V148" />
+    <!-- Panel 1: Desert sun & fortress dome -->
+    <path android:fillColor="#F2D28B" android:pathData="M68,48 A14,14 0 1,1 67.9,48 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M42,126 V88 Q68,62 94,88 V126 Z" />
+    <!-- Panel 2: Heroic royal arch & medallion -->
+    <path android:fillColor="#C9922E" android:pathData="M160,52 L188,90 L160,128 L132,90 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M160,68 A22,22 0 1,1 159.9,68 Z" />
+    <path android:fillColor="#2B1D14" android:pathData="M160,80 A10,10 0 1,1 159.9,80 Z" />
+    <!-- Panel 3: Procession canopy -->
+    <path android:fillColor="#FAF0DC" android:pathData="M226,126 L252,72 L278,126 Z" />
+    <path android:fillColor="#F2D28B" android:pathData="M252,60 A10,10 0 1,1 251.9,60 Z" />
+    <!-- Scroll end wooden rollers -->
+    <path android:fillColor="#3A251A" android:pathData="M6,14h10v152h-10z M304,14h10v152h-10z" />
+</vector>

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Kerala evening stage backdrop -->
+    <path android:fillColor="#1F3B31" android:pathData="M0,0h320v180h-320z" />
+    <!-- Radiant golden headdress halo (Kireedam) -->
+    <path android:fillColor="#C9922E" android:pathData="M160,16 A68,68 0 1,1 159.9,16 Z" />
+    <path android:strokeColor="#FFF6E6" android:strokeWidth="2.5" android:fillColor="#00000000"
+        android:pathData="M160,26 A58,58 0 1,1 159.9,26 Z" />
+    <path android:fillColor="#B84A2F" android:pathData="M160,38 A46,46 0 1,1 159.9,38 Z" />
+    <!-- Stylized Kathakali crown spire & face mask -->
+    <path android:fillColor="#F2D28B" android:pathData="M142,84 L160,30 L178,84 Z" />
+    <path android:fillColor="#2D5E4E" android:pathData="M134,82 h52 c0,34 -12,56 -26,56 c-14,0 -26,-22 -26,-56 z" />
+    <!-- Chutti white rice-paste jaw border -->
+    <path android:strokeColor="#FFF6E6" android:strokeWidth="4.5" android:fillColor="#00000000"
+        android:pathData="M130,98 Q160,152 190,98" />
+    <!-- Expressive eyes & tilak -->
+    <path android:fillColor="#FFF6E6" android:pathData="M140,104 Q148,98 156,104 Q148,110 140,104 Z M164,104 Q172,98 180,104 Q172,110 164,104 Z" />
+    <path android:fillColor="#2B1D14" android:pathData="M148,104 A3,3 0 1,1 147.9,104 Z M172,104 A3,3 0 1,1 171.9,104 Z" />
+    <path android:fillColor="#F2D28B" android:pathData="M158,86 h4 v12 h-4 z" />
+</vector>
