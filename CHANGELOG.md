@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [49a5680] - 2026-12-31 15:36:00 IST
+
+- **Progression**: `22e37eb` --> `eabf2e0` --> `49a5680`
+- **Old Commit Hash**: `22e37eb`
+- **New Commit Hash**: `49a5680`
+- **Timestamp (IST)**: `2026-12-31 15:36:00 IST`
+- **Commit Message**: `refactor(home): remove search bar and Browse by Category from Home screen`
+
+### Progression Summary
+Removed the search bar and the Browse by Category 2x3 grid from the Home (front) page in ArtevaApp.kt for a cleaner editorial layout.
+Both search and category filtering remain fully available inside the Explore tab.
+Rebuilt and re-signed apk/arteva-1.0.0-signed.apk (BUILD SUCCESSFUL in 1m 11s, SIGNED_OK).
+
+### Keylogger Report
+No new keylogger log entries were needed beyond the ongoing session in setup/keylogger/Windows/logs/2026-12-31__13-03-01.log.
+The user requested removing the search bar and Browse by Category from the front page and pushing to Git.
+
+---
+
 ## [22e37eb] - 2026-12-31 15:21:00 IST
 
 - **Progression**: `1355407` --> `141cef3` --> `22e37eb`
