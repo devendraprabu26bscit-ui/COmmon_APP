@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [5406a08] - 2026-12-31 13:31:00 IST
+
+- **Progression**: `dce8e93` --> `a54a14f` --> `5406a08`
+- **Old Commit Hash**: `dce8e93`
+- **New Commit Hash**: `5406a08`
+- **Timestamp (IST)**: `2026-12-31 13:31:00 IST`
+- **Commit Message**: `docs(arteva): add comprehensive README with architecture, features, and build guide`
+
+### Progression Summary
+Added Source-Code/arteva/README.md documenting the ARTEVA app identity, feature overview, 16 folk arts, project folder structure, and localization support.
+Included verified offline Gradle build, unit test, release packaging, and adb install/launch commands.
+Noted security exclusions for release keystores, local.properties, and large APK/AAB artifacts.
+
+### Keylogger Report
+No new keylogger log entries were needed beyond the ongoing session in setup/keylogger/Windows/logs/2026-12-31__13-03-01.log.
+This commit completes the fifth approved incremental feature batch.
+
+---
+
 ## [dce8e93] - 2026-12-31 13:30:00 IST
 
 - **Progression**: `d92b445` --> `c4e3254` --> `dce8e93`
