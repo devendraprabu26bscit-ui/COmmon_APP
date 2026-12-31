@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [dce8e93] - 2026-12-31 13:30:00 IST
+
+- **Progression**: `d92b445` --> `c4e3254` --> `dce8e93`
+- **Old Commit Hash**: `d92b445`
+- **New Commit Hash**: `dce8e93`
+- **Timestamp (IST)**: `2026-12-31 13:30:00 IST`
+- **Commit Message**: `test(unit): add JUnit tests for FolkArtCatalog, presets, WorldLanguages, and settings`
+
+### Progression Summary
+Added junit:4.13.2 testImplementation dependency in Source-Code/arteva/app/build.gradle.kts (using the locally cached artifact).
+Created FolkArtCatalogTest.kt covering 7 assertions: 16 unique folk arts, required traditions, non-empty stories/materials/motifs, category filter accuracy, valid preset references, world languages & RTL detection, and default settings.
+Verified all unit tests pass via :app:testDebugUnitTest --offline --no-daemon (BUILD SUCCESSFUL in 37s).
+
+### Keylogger Report
+No new keylogger log entries were needed beyond the ongoing session in setup/keylogger/Windows/logs/2026-12-31__13-03-01.log.
+This commit implements the fourth requested increment: real JVM unit tests passing offline.
+
+---
+
 ## [d92b445] - 2026-12-31 13:28:30 IST
 
 - **Progression**: `f3e2731` --> `ffdfe23` --> `d92b445`
