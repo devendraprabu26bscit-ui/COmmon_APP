@@ -62,6 +62,7 @@ import com.arteva.folkarts.R
 import com.arteva.folkarts.model.FolkArt
 import com.arteva.folkarts.model.FolkArtCatalog
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
+import com.arteva.folkarts.ui.theme.appString
 
 private enum class SavedSortMode(val label: String) {
     TITLE("A–Z"),
@@ -120,7 +121,7 @@ fun ArtevaSavedScreen(
                         color = extended.gold
                     )
                     Text(
-                        text = context.getString(R.string.saved_title),
+                        text = appString(R.string.saved_title),
                         style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -502,13 +503,13 @@ private fun SavedEmptyStateCard(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = context.getString(R.string.saved_empty_title),
+                    text = appString(R.string.saved_empty_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onBackground,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = context.getString(R.string.saved_empty_body),
+                    text = appString(R.string.saved_empty_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -531,7 +532,7 @@ private fun SavedEmptyStateCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = context.getString(R.string.saved_empty_cta),
+                    text = appString(R.string.saved_empty_cta),
                     style = MaterialTheme.typography.labelLarge
                 )
             }

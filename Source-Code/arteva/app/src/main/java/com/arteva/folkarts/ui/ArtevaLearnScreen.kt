@@ -61,6 +61,7 @@ import com.arteva.folkarts.data.DailyFactCatalog
 import com.arteva.folkarts.ui.theme.ArtevaSpacing
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
 import com.arteva.folkarts.ui.theme.ResponsiveContainer
+import com.arteva.folkarts.ui.theme.appString
 
 private data class LearningLesson(
     val number: String,
@@ -179,7 +180,7 @@ fun LearnSectionPreviewCard(
                             color = extended.gold
                         )
                         Text(
-                            text = context.getString(R.string.section_learn),
+                            text = appString(R.string.section_learn),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onBackground
                         )

@@ -66,6 +66,7 @@ import com.arteva.folkarts.R
 import com.arteva.folkarts.ui.theme.ArtevaSpacing
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
 import com.arteva.folkarts.ui.theme.ResponsiveContainer
+import com.arteva.folkarts.ui.theme.appString
 
 private data class QuizQuestion(
     val topic: String,
@@ -192,7 +193,7 @@ fun QuizPreviewCard(
                     color = Color(0xFFF3D89A)
                 )
                 Text(
-                    text = context.getString(R.string.section_quiz),
+                    text = appString(R.string.section_quiz),
                     style = MaterialTheme.typography.titleMedium,
                     color = Color(0xFFFFFBF2)
                 )

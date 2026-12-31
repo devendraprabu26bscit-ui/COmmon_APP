@@ -106,6 +106,7 @@ import com.arteva.folkarts.model.FolkArtCatalog
 import com.arteva.folkarts.ui.theme.ArtevaSpacing
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
 import com.arteva.folkarts.ui.theme.ResponsiveContainer
+import com.arteva.folkarts.ui.theme.appString
 
 private enum class ArtevaTab(
     @StringRes val labelRes: Int,
@@ -206,12 +207,12 @@ fun ArtevaApp(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = context.getString(R.string.app_name),
+                                text = appString(R.string.app_name),
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                             Text(
-                                text = context.getString(R.string.app_subtitle).uppercase(),
+                                text = appString(R.string.app_subtitle).uppercase(),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = extended.gold
                             )
@@ -227,7 +228,7 @@ fun ArtevaApp(
             ) {
                 ArtevaTab.entries.forEach { tab ->
                     val isSelected = selectedTab == tab
-                    val tabLabel = context.getString(tab.labelRes)
+                    val tabLabel = appString(tab.labelRes)
                     NavigationBarItem(
                         selected = isSelected,
                         onClick = { selectedTab = tab },
@@ -434,12 +435,15 @@ fun ArtevaApp(
                                 append("\n\n— Discovered on ARTEVA: Folk Arts & Heritage")
                             }
                             val sendIntent = Intent(Intent.ACTION_SEND).apply {
-                                action = Intent.ACTION_SEND
                                 putExtra(Intent.EXTRA_SUBJECT, art.title)
                                 putExtra(Intent.EXTRA_TEXT, shareText)
                                 type = "text/plain"
                             }
-                            context.startActivity(Intent.createChooser(sendIntent, "Share Folk Art Story"))
+                            try {
+                                context.startActivity(Intent.createChooser(sendIntent, "Share Folk Art Story"))
+                            } catch (_: Exception) {
+                                // Ignore gracefully if no share target is available
+                            }
                         }
                     ) {
                         Icon(
@@ -531,17 +535,17 @@ private fun HomeTabContent(
         item {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = context.getString(R.string.welcome_eyebrow),
+                    text = appString(R.string.welcome_eyebrow),
                     style = MaterialTheme.typography.labelMedium,
                     color = extended.gold
                 )
                 Text(
-                    text = context.getString(R.string.welcome_title),
+                    text = appString(R.string.welcome_title),
                     style = MaterialTheme.typography.displaySmall,
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    text = context.getString(R.string.welcome_subtitle),
+                    text = appString(R.string.welcome_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -574,7 +578,7 @@ private fun HomeTabContent(
                         }
                     }
                 },
-                placeholder = { Text(context.getString(R.string.search_placeholder)) },
+                placeholder = { Text(appString(R.string.search_placeholder)) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = extended.gold,
                     unfocusedBorderColor = extended.divider,
@@ -593,7 +597,7 @@ private fun HomeTabContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = context.getString(R.string.section_featured),
+                        text = appString(R.string.section_featured),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -626,7 +630,7 @@ private fun HomeTabContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = context.getString(R.string.section_categories),
+                        text = appString(R.string.section_categories),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -675,7 +679,7 @@ private fun HomeTabContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = context.getString(R.string.section_stories),
+                        text = appString(R.string.section_stories),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )

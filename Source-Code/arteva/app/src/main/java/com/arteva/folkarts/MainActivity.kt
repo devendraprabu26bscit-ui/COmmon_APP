@@ -21,8 +21,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import java.util.Locale
@@ -33,6 +31,7 @@ import com.arteva.folkarts.ui.ArtevaApp
 import com.arteva.folkarts.ui.ArtevaOnboardingScreen
 import com.arteva.folkarts.ui.ArtevaSplashScreen
 import com.arteva.folkarts.ui.theme.ArtevaTheme
+import com.arteva.folkarts.ui.theme.LocalAppResources
 
 private enum class AppStage {
     SPLASH,
@@ -64,18 +63,15 @@ class MainActivity : ComponentActivity() {
             } else {
                 LayoutDirection.Ltr
             }
-            val baseContext = LocalContext.current
             val targetLocale = remember(settings.language.code) {
                 Locale.forLanguageTag(settings.language.code)
             }
-            val localizedConfig = remember(targetLocale, baseContext) {
-                Configuration(baseContext.resources.configuration).apply {
+            val localizedResources = remember(targetLocale) {
+                val config = Configuration(this@MainActivity.resources.configuration).apply {
                     setLocale(targetLocale)
                     setLayoutDirection(targetLocale)
                 }
-            }
-            val localizedContext = remember(localizedConfig, baseContext) {
-                baseContext.createConfigurationContext(localizedConfig)
+                this@MainActivity.createConfigurationContext(config).resources
             }
 
             LaunchedEffect(targetLocale) {
@@ -88,8 +84,7 @@ class MainActivity : ComponentActivity() {
             ) {
                 CompositionLocalProvider(
                     LocalLayoutDirection provides layoutDirection,
-                    LocalContext provides localizedContext,
-                    LocalConfiguration provides localizedConfig
+                    LocalAppResources provides localizedResources
                 ) {
                     var stage by rememberSaveable { mutableStateOf(AppStage.SPLASH) }
 
