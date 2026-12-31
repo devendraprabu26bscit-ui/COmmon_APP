@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
@@ -29,6 +30,8 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -36,7 +39,11 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -56,6 +63,12 @@ import com.arteva.folkarts.model.FolkArt
 import com.arteva.folkarts.model.FolkArtCatalog
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
 
+private enum class SavedSortMode(val label: String) {
+    TITLE("A–Z"),
+    REGION("Region"),
+    CATEGORY("Category")
+}
+
 @Composable
 fun ArtevaSavedScreen(
     savedIds: Set<String>,
@@ -66,14 +79,26 @@ fun ArtevaSavedScreen(
 ) {
     val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
-    val savedArts = remember(savedIds) {
+    var sortMode by rememberSaveable { mutableStateOf(SavedSortMode.TITLE) }
+    var selectedFilter by rememberSaveable { mutableStateOf("All") }
+
+    val allSavedArts = remember(savedIds) {
         FolkArtCatalog.items.filter { it.id in savedIds }
     }
-    val regionCount = remember(savedArts) {
-        savedArts.map { it.region }.distinct().size
+    val savedArts = remember(allSavedArts, sortMode, selectedFilter) {
+        val filtered = if (selectedFilter == "All") allSavedArts
+        else allSavedArts.filter { it.matchesFilter(selectedFilter) }
+        when (sortMode) {
+            SavedSortMode.TITLE -> filtered.sortedBy { it.title }
+            SavedSortMode.REGION -> filtered.sortedBy { it.region }
+            SavedSortMode.CATEGORY -> filtered.sortedBy { it.category }
+        }
     }
-    val categoryCount = remember(savedArts) {
-        savedArts.map { it.category }.distinct().size
+    val regionCount = remember(allSavedArts) {
+        allSavedArts.map { it.region }.distinct().size
+    }
+    val categoryCount = remember(allSavedArts) {
+        allSavedArts.map { it.category }.distinct().size
     }
 
     LazyColumn(
@@ -120,7 +145,7 @@ fun ArtevaSavedScreen(
             }
         }
 
-        if (savedArts.isEmpty()) {
+        if (allSavedArts.isEmpty()) {
             item {
                 SavedEmptyStateCard(onExploreClick = onExploreClick)
             }
@@ -141,8 +166,8 @@ fun ArtevaSavedScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         CollectionMetric(
-                            value = "${savedArts.size}",
-                            label = if (savedArts.size == 1) "SAVED ART" else "SAVED ARTS"
+                            value = "${allSavedArts.size}",
+                            label = if (allSavedArts.size == 1) "SAVED ART" else "SAVED ARTS"
                         )
                         Box(
                             modifier = Modifier
@@ -164,6 +189,89 @@ fun ArtevaSavedScreen(
                             value = "$categoryCount",
                             label = if (categoryCount == 1) "CATEGORY" else "CATEGORIES"
                         )
+                    }
+                }
+            }
+
+            // Sort mode controls
+            item {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "SORT:",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = extended.gold
+                    )
+                    SavedSortMode.entries.forEach { mode ->
+                        val isSelected = sortMode == mode
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = { sortMode = mode },
+                            label = { Text(mode.label) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = extended.chipUnselected,
+                                selectedContainerColor = MaterialTheme.colorScheme.primary,
+                                selectedLabelColor = MaterialTheme.colorScheme.onPrimary
+                            ),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = isSelected,
+                                borderColor = extended.divider,
+                                selectedBorderColor = extended.gold
+                            )
+                        )
+                    }
+                }
+            }
+
+            // Category filter chips
+            item {
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(FolkArtCatalog.categories) { category ->
+                        val isSelected = selectedFilter == category
+                        FilterChip(
+                            selected = isSelected,
+                            onClick = { selectedFilter = category },
+                            label = { Text(category) },
+                            colors = FilterChipDefaults.filterChipColors(
+                                containerColor = extended.chipUnselected,
+                                selectedContainerColor = extended.gold,
+                                selectedLabelColor = extended.onGold
+                            ),
+                            border = FilterChipDefaults.filterChipBorder(
+                                enabled = true,
+                                selected = isSelected,
+                                borderColor = extended.divider,
+                                selectedBorderColor = extended.gold
+                            )
+                        )
+                    }
+                }
+            }
+
+            if (savedArts.isEmpty()) {
+                item {
+                    Surface(
+                        shape = MaterialTheme.shapes.medium,
+                        color = MaterialTheme.colorScheme.surfaceVariant,
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Column(
+                            modifier = Modifier.padding(20.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Text(
+                                text = "No saved items in \"$selectedFilter\"",
+                                style = MaterialTheme.typography.titleSmall,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            TextButton(onClick = { selectedFilter = "All" }) {
+                                Text("Show All Saved")
+                            }
+                        }
                     }
                 }
             }
