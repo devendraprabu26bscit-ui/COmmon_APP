@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [22e37eb] - 2026-12-31 15:21:00 IST
+
+- **Progression**: `1355407` --> `141cef3` --> `22e37eb`
+- **Old Commit Hash**: `1355407`
+- **New Commit Hash**: `22e37eb`
+- **Timestamp (IST)**: `2026-12-31 15:21:00 IST`
+- **Commit Message**: `fix(crash): preserve Activity LocalContext and use LocalAppResources for live i18n`
+
+### Progression Summary
+Fixed a critical runtime crash where MainActivity replaced LocalContext with createConfigurationContext(...), which is not an Activity context and broke startActivity (Share Story), BackHandler, and Activity-backed Compose lookups.
+Added ui/theme/Localization.kt providing LocalAppResources and appString(@StringRes) so live language switching works across English, Tamil, Hindi, Malayalam, Telugu, Kannada, and Bengali while keeping the real Activity context intact.
+Wrapped the Share Story Intent.createChooser call in a safe try/catch in ArtevaApp.kt.
+Verified unit tests, debug APK, release APK (BUILD SUCCESSFUL in 1m 43s), and re-signed apk/arteva-1.0.0-signed.apk (v2/v3 verified).
+
+### Keylogger Report
+No new keylogger log entries were needed beyond the ongoing session in setup/keylogger/Windows/logs/2026-12-31__13-03-01.log.
+The user asked to debug the app so everything works correctly.
+This commit fixes the root-cause Activity context crash and updates the signed APK.
+
+---
+
 ## [1355407] - 2026-12-31 14:59:00 IST
 
 - **Progression**: `6dcc0bf` --> `21d74c2` --> `1355407`
