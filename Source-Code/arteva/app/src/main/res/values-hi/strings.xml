@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">ARTEVA</string>
+    <string name="app_subtitle">लोक कलाएँ एवं विरासत</string>
+    <string name="app_version">1.0.0</string>
+    <string name="nav_home">होम</string>
+    <string name="nav_explore">खोजें</string>
+    <string name="nav_saved">सहेजे गए</string>
+    <string name="nav_profile">प्रोफ़ाइल</string>
+    <string name="welcome_eyebrow">ARTEVA में आपका स्वागत है</string>
+    <string name="welcome_title">जीवंत लोक कलाओं को जानें</string>
+    <string name="welcome_subtitle">संपूर्ण भारत की कालातीत परंपराएँ, प्राकृतिक रंग और हस्तनिर्मित सांस्कृतिक विरासत।</string>
+    <string name="search_placeholder">वारली, मधुबनी, गोंड खोजें...</string>
+    <string name="section_featured">प्रमुख लोक कलाएँ</string>
+    <string name="section_categories">श्रेणी के अनुसार देखें</string>
+    <string name="section_stories">कला के पीछे की कहानियाँ</string>
+    <string name="section_learn">सरल विरासत मार्गदर्शिका</string>
+    <string name="section_quiz">लोक कला प्रश्नोत्तरी</string>
+    <string name="saved_title">सहेजी गई लोक कलाएँ</string>
+    <string name="saved_empty_title">आपका संग्रह तैयार होने की प्रतीक्षा में है</string>
+    <string name="saved_empty_body">अपनी ऑफ़लाइन विरासत गैलरी बनाने के लिए किसी भी चित्रकला, नृत्य, संगीत या शिल्प पर बुकमार्क आइकन दबाएँ।</string>
+    <string name="saved_empty_cta">लोक कलाएँ खोजें</string>
+    <string name="settings_title">प्राथमिकताएँ एवं सेटिंग्स</string>
+    <string name="settings_appearance">थीम</string>
+    <string name="settings_font_size">फ़ॉन्ट आकार</string>
+    <string name="settings_notifications">सूचनाएँ</string>
+    <string name="settings_language">भाषा</string>
+    <string name="settings_clear_data">सहेजा डेटा साफ़ करें</string>
+</resources>

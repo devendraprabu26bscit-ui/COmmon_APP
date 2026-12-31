@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">ARTEVA</string>
+    <string name="app_subtitle">மரபு கலைகள் &amp; பாரம்பரியம்</string>
+    <string name="app_version">1.0.0</string>
+    <string name="nav_home">முகப்பு</string>
+    <string name="nav_explore">கண்டறி</string>
+    <string name="nav_saved">சேமித்தவை</string>
+    <string name="nav_profile">சுயவிவரம்</string>
+    <string name="welcome_eyebrow">ARTEVA-விற்கு வரவேற்கிறோம்</string>
+    <string name="welcome_title">உயிர்ப்பான மரபு கலைகளை அறிக</string>
+    <string name="welcome_subtitle">இந்தியா முழுவதும் உள்ள பழமையான மரபுகள், இயற்கை வண்ணங்கள் மற்றும் கைவினைப் பாரம்பரியங்கள்.</string>
+    <string name="search_placeholder">வார்லி, மதுபனி, கோலம் தேடுக...</string>
+    <string name="section_featured">சிறப்பு மரபு கலைகள்</string>
+    <string name="section_categories">வகை வாரியாகப் பார்க்க</string>
+    <string name="section_stories">கலைக்குப் பின்னால் உள்ள கதைகள்</string>
+    <string name="section_learn">பாரம்பரியக் கற்றல் வழிகாட்டி</string>
+    <string name="section_quiz">மரபு கலைகள் வினாடி வினா</string>
+    <string name="saved_title">சேமித்த மரபு கலைகள்</string>
+    <string name="saved_empty_title">உங்கள் சேகரிப்பு காத்திருக்கிறது</string>
+    <string name="saved_empty_body">ஓவியம், நடனம், இசை அல்லது கைவினைக் கலைகளை புக்மார்க் செய்து உங்கள் ஆஃப்லைன் தொகுப்பை உருவாக்குங்கள்.</string>
+    <string name="saved_empty_cta">கலைகளைக் கண்டறி</string>
+    <string name="settings_title">விருப்பங்கள் &amp; அமைப்புகள்</string>
+    <string name="settings_appearance">தோற்றம்</string>
+    <string name="settings_font_size">எழுத்து அளவு</string>
+    <string name="settings_notifications">அறிவிப்புகள்</string>
+    <string name="settings_language">மொழி</string>
+    <string name="settings_clear_data">சேமித்த தரவை அழி</string>
+</resources>

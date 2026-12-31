@@ -2,4 +2,27 @@
     <string name="app_name">ARTEVA</string>
     <string name="app_subtitle">Folk Arts &amp; Heritage</string>
     <string name="app_version">1.0.0</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_explore">Explore</string>
+    <string name="nav_saved">Saved</string>
+    <string name="nav_profile">Profile</string>
+    <string name="welcome_eyebrow">WELCOME TO ARTEVA</string>
+    <string name="welcome_title">Discover Living Folk Arts</string>
+    <string name="welcome_subtitle">Timeless traditions, natural pigments, and handcrafted heritage from across India.</string>
+    <string name="search_placeholder">Search Warli, Madhubani, Odisha...</string>
+    <string name="section_featured">Featured Folk Arts</string>
+    <string name="section_categories">Browse by Category</string>
+    <string name="section_stories">Stories Behind the Art</string>
+    <string name="section_learn">Quick Heritage Guide</string>
+    <string name="section_quiz">Folk Arts Heritage Quiz</string>
+    <string name="saved_title">Saved Folk Arts</string>
+    <string name="saved_empty_title">Your Collection Awaits</string>
+    <string name="saved_empty_body">Tap the bookmark icon on any painting, dance, music, or craft tradition to build your personal offline gallery of heritage stories.</string>
+    <string name="saved_empty_cta">Explore Folk Arts</string>
+    <string name="settings_title">Preferences &amp; Settings</string>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_font_size">Font Size</string>
+    <string name="settings_notifications">Notifications</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_clear_data">Clear Saved Data</string>
 </resources>
