@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [8d3eb1d] - 2026-12-31 14:55:00 IST
+
+- **Progression**: `285d568` --> `1bfc99e` --> `8d3eb1d`
+- **Old Commit Hash**: `285d568`
+- **New Commit Hash**: `8d3eb1d`
+- **Timestamp (IST)**: `2026-12-31 14:55:00 IST`
+- **Commit Message**: `feat(learn): add DailyFactCatalog rotating daily heritage fact on Home and Learn`
+
+### Progression Summary
+Added DailyFactCatalog with 8 curated cultural facts (including new facts for Phulkari and Chhau) and deterministic calendar-day rotation via indexForDayOfYear and factForToday.
+Updated ArtevaLearnScreen so the Home teaser card rotates automatically each day and the Learning Guide displays the full 8-fact deck.
+
+### Keylogger Report
+No new keylogger log entries were needed beyond the ongoing session in setup/keylogger/Windows/logs/2026-12-31__13-03-01.log.
+This commit completes the third feature of the approved real-increment batch.
+
+---
+
 ## [285d568] - 2026-12-31 14:54:00 IST
 
 - **Progression**: `5bc0218` --> `80e905f` --> `285d568`
