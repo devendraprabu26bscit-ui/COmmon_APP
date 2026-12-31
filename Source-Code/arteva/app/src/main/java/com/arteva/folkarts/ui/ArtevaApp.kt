@@ -552,42 +552,6 @@ private fun HomeTabContent(
             }
         }
 
-        // Home search bar
-        item {
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = onSearchChange,
-                modifier = Modifier.fillMaxWidth(),
-                singleLine = true,
-                shape = CircleShape,
-                leadingIcon = {
-                    Icon(
-                        imageVector = Icons.Filled.Search,
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary
-                    )
-                },
-                trailingIcon = {
-                    if (searchQuery.isNotEmpty()) {
-                        IconButton(onClick = { onSearchChange("") }) {
-                            Icon(
-                                imageVector = Icons.Filled.Close,
-                                contentDescription = "Clear search",
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                },
-                placeholder = { Text(appString(R.string.search_placeholder)) },
-                colors = OutlinedTextFieldDefaults.colors(
-                    focusedBorderColor = extended.gold,
-                    unfocusedBorderColor = extended.divider,
-                    focusedContainerColor = MaterialTheme.colorScheme.surface,
-                    unfocusedContainerColor = MaterialTheme.colorScheme.surface
-                )
-            )
-        }
-
         // Featured folk arts carousel
         item {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -616,55 +580,6 @@ private fun HomeTabContent(
                             onToggleSave = { onToggleSave(art.id) },
                             onClick = { onSelectArt(art) }
                         )
-                    }
-                }
-            }
-        }
-
-        // Category cards (2x2 earthy grid)
-        item {
-            Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                Row(
-                    modifier = Modifier.fillMaxWidth(),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
-                ) {
-                    Text(
-                        text = appString(R.string.section_categories),
-                        style = MaterialTheme.typography.headlineSmall,
-                        color = MaterialTheme.colorScheme.onBackground
-                    )
-                    if (selectedCategory != "All") {
-                        TextButton(onClick = { onSelectCategory("All") }) {
-                            Text(
-                                text = "Show All",
-                                style = MaterialTheme.typography.labelMedium,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                    }
-                }
-
-                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    categoryCards.chunked(2).forEach { rowItems ->
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(10.dp)
-                        ) {
-                            rowItems.forEach { category ->
-                                val count = FolkArtCatalog.items.count { it.matchesFilter(category.name) }
-                                val isSelected = selectedCategory == category.name
-                                CategoryCard(
-                                    data = category,
-                                    count = count,
-                                    isSelected = isSelected,
-                                    onClick = {
-                                        onSelectCategory(if (isSelected) "All" else category.name)
-                                    },
-                                    modifier = Modifier.weight(1f)
-                                )
-                            }
-                        }
                     }
                 }
             }
