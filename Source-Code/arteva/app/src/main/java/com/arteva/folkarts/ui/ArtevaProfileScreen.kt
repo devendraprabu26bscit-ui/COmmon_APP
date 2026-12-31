@@ -69,7 +69,9 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
+import com.arteva.folkarts.R
 import com.arteva.folkarts.data.AppThemeMode
 import com.arteva.folkarts.data.ArtevaSettings
 import com.arteva.folkarts.data.FontSizeOption
@@ -91,6 +93,7 @@ fun ArtevaProfileScreen(
     onOpenLearn: () -> Unit,
     onOpenQuiz: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     var showClearConfirm by remember { mutableStateOf(false) }
     var dataClearedNote by remember { mutableStateOf(false) }
@@ -330,7 +333,7 @@ fun ArtevaProfileScreen(
                             tint = extended.gold
                         )
                         Text(
-                            text = "Preferences & Settings",
+                            text = context.getString(R.string.settings_title),
                             style = MaterialTheme.typography.titleLarge,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -338,7 +341,7 @@ fun ArtevaProfileScreen(
 
                     // Theme mode (Light / Dark / System)
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        SettingHeader(icon = Icons.Filled.DarkMode, title = "Appearance")
+                        SettingHeader(icon = Icons.Filled.DarkMode, title = context.getString(R.string.settings_appearance))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             AppThemeMode.entries.forEach { mode ->
                                 val selected = settings.themeMode == mode
@@ -366,7 +369,7 @@ fun ArtevaProfileScreen(
 
                     // Font size (Small / Medium / Large)
                     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                        SettingHeader(icon = Icons.Filled.FormatSize, title = "Font Size")
+                        SettingHeader(icon = Icons.Filled.FormatSize, title = context.getString(R.string.settings_font_size))
                         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             FontSizeOption.entries.forEach { option ->
                                 val selected = settings.fontSize == option
@@ -411,7 +414,7 @@ fun ArtevaProfileScreen(
                             )
                             Column {
                                 Text(
-                                    text = "Notifications",
+                                    text = context.getString(R.string.settings_notifications),
                                     style = MaterialTheme.typography.titleSmall,
                                     color = MaterialTheme.colorScheme.onSurface
                                 )
@@ -444,7 +447,7 @@ fun ArtevaProfileScreen(
                     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         SettingHeader(
                             icon = Icons.Filled.Language,
-                            title = "Language (${allLanguages.size} World Languages)"
+                            title = "${context.getString(R.string.settings_language)} (${allLanguages.size})"
                         )
                         Surface(
                             modifier = Modifier
@@ -525,7 +528,7 @@ fun ArtevaProfileScreen(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = "Clear Saved Data",
+                                text = context.getString(R.string.settings_clear_data),
                                 style = MaterialTheme.typography.labelLarge
                             )
                         }
@@ -778,6 +781,7 @@ private fun ProfileMetricTile(
     label: String,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Surface(
         modifier = modifier,
@@ -818,6 +822,7 @@ private fun QuickShortcutCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Card(
         modifier = modifier.clickable(onClick = onClick),

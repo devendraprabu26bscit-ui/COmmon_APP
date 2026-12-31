@@ -53,8 +53,10 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.arteva.folkarts.R
 import com.arteva.folkarts.ui.theme.ArtevaSpacing
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
 import com.arteva.folkarts.ui.theme.ResponsiveContainer
@@ -153,6 +155,7 @@ private val glossaryTerms = listOf(
 fun LearnSectionPreviewCard(
     onOpenLearn: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     val featuredFact = remember { cultureFacts.first() }
 
@@ -206,7 +209,7 @@ fun LearnSectionPreviewCard(
                             color = extended.gold
                         )
                         Text(
-                            text = "Quick Heritage Guide",
+                            text = context.getString(R.string.section_learn),
                             style = MaterialTheme.typography.titleMedium,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -239,6 +242,7 @@ fun LearnSectionPreviewCard(
 fun ArtevaLearnScreen(
     onBack: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     var expandedLesson by remember { mutableStateOf<String?>(learningLessons.first().number) }
 

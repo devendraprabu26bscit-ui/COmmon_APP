@@ -1,5 +1,6 @@
 package com.arteva.folkarts
 
+import android.content.res.Configuration
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -20,6 +21,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 import java.util.Locale
@@ -61,15 +64,33 @@ class MainActivity : ComponentActivity() {
             } else {
                 LayoutDirection.Ltr
             }
-            LaunchedEffect(settings.language.code) {
-                Locale.setDefault(Locale.forLanguageTag(settings.language.code))
+            val baseContext = LocalContext.current
+            val targetLocale = remember(settings.language.code) {
+                Locale.forLanguageTag(settings.language.code)
+            }
+            val localizedConfig = remember(targetLocale, baseContext) {
+                Configuration(baseContext.resources.configuration).apply {
+                    setLocale(targetLocale)
+                    setLayoutDirection(targetLocale)
+                }
+            }
+            val localizedContext = remember(localizedConfig, baseContext) {
+                baseContext.createConfigurationContext(localizedConfig)
+            }
+
+            LaunchedEffect(targetLocale) {
+                Locale.setDefault(targetLocale)
             }
 
             ArtevaTheme(
                 darkTheme = isDarkTheme,
                 fontScale = settings.fontSize.scale
             ) {
-                CompositionLocalProvider(LocalLayoutDirection provides layoutDirection) {
+                CompositionLocalProvider(
+                    LocalLayoutDirection provides layoutDirection,
+                    LocalContext provides localizedContext,
+                    LocalConfiguration provides localizedConfig
+                ) {
                     var stage by rememberSaveable { mutableStateOf(AppStage.SPLASH) }
 
                     AnimatedContent(

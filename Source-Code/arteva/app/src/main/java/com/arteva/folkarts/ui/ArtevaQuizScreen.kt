@@ -58,9 +58,11 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import com.arteva.folkarts.R
 import com.arteva.folkarts.ui.theme.ArtevaSpacing
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
 import com.arteva.folkarts.ui.theme.ResponsiveContainer
@@ -146,6 +148,7 @@ private val folkArtQuizQuestions = listOf(
 fun QuizPreviewCard(
     onStartQuiz: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Card(
         modifier = Modifier
@@ -189,7 +192,7 @@ fun QuizPreviewCard(
                     color = Color(0xFFF3D89A)
                 )
                 Text(
-                    text = "Folk Arts Heritage Quiz",
+                    text = context.getString(R.string.section_quiz),
                     style = MaterialTheme.typography.titleMedium,
                     color = Color(0xFFFFFBF2)
                 )
@@ -214,6 +217,7 @@ fun ArtevaQuizScreen(
     onBack: () -> Unit,
     onQuizComplete: (score: Int, total: Int) -> Unit = { _, _ -> }
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     val questions = remember { folkArtQuizQuestions }
     var currentIndex by rememberSaveable { mutableIntStateOf(0) }
@@ -518,6 +522,7 @@ private fun QuizResultContent(
     onDone: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     val percent = if (total > 0) (score * 100) / total else 0
     val missed = total - score
@@ -655,6 +660,7 @@ private fun ResultStatCard(
     valueColor: Color,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Surface(
         modifier = modifier,

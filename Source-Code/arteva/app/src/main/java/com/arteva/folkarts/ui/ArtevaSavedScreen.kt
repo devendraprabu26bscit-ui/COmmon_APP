@@ -45,11 +45,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.arteva.folkarts.R
 import com.arteva.folkarts.model.FolkArt
 import com.arteva.folkarts.model.FolkArtCatalog
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
@@ -62,6 +64,7 @@ fun ArtevaSavedScreen(
     onSelectArt: (FolkArt) -> Unit,
     onExploreClick: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     val savedArts = remember(savedIds) {
         FolkArtCatalog.items.filter { it.id in savedIds }
@@ -92,7 +95,7 @@ fun ArtevaSavedScreen(
                         color = extended.gold
                     )
                     Text(
-                        text = "Saved Folk Arts",
+                        text = context.getString(R.string.saved_title),
                         style = MaterialTheme.typography.headlineLarge,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -226,6 +229,7 @@ private fun SavedCollectionCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Card(
         modifier = modifier.clickable(onClick = onClick),
@@ -323,6 +327,7 @@ private fun SavedCollectionCard(
 private fun SavedEmptyStateCard(
     onExploreClick: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
 
     Card(
@@ -389,13 +394,13 @@ private fun SavedEmptyStateCard(
                 verticalArrangement = Arrangement.spacedBy(8.dp)
             ) {
                 Text(
-                    text = "Your Collection Awaits",
+                    text = context.getString(R.string.saved_empty_title),
                     style = MaterialTheme.typography.headlineSmall,
                     color = MaterialTheme.colorScheme.onBackground,
                     textAlign = TextAlign.Center
                 )
                 Text(
-                    text = "Tap the bookmark icon on any painting, dance, music, or craft tradition to build your personal offline gallery of heritage stories.",
+                    text = context.getString(R.string.saved_empty_body),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     textAlign = TextAlign.Center
@@ -418,7 +423,7 @@ private fun SavedEmptyStateCard(
                 )
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
-                    text = "Explore Folk Arts",
+                    text = context.getString(R.string.saved_empty_cta),
                     style = MaterialTheme.typography.labelLarge
                 )
             }

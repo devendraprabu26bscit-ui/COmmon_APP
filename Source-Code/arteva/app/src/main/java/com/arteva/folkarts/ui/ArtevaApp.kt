@@ -95,6 +95,8 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.annotation.StringRes
+import com.arteva.folkarts.R
 import com.arteva.folkarts.data.ArtevaSettings
 import com.arteva.folkarts.data.FavoritesStore
 import com.arteva.folkarts.model.FolkArt
@@ -104,14 +106,14 @@ import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
 import com.arteva.folkarts.ui.theme.ResponsiveContainer
 
 private enum class ArtevaTab(
-    val label: String,
+    @StringRes val labelRes: Int,
     val selectedIcon: ImageVector,
     val unselectedIcon: ImageVector
 ) {
-    HOME("Home", Icons.Filled.Home, Icons.Outlined.Home),
-    EXPLORE("Explore", Icons.Filled.Explore, Icons.Outlined.Explore),
-    SAVED("Saved", Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder),
-    PROFILE("Profile", Icons.Filled.Person, Icons.Outlined.Person)
+    HOME(R.string.nav_home, Icons.Filled.Home, Icons.Outlined.Home),
+    EXPLORE(R.string.nav_explore, Icons.Filled.Explore, Icons.Outlined.Explore),
+    SAVED(R.string.nav_saved, Icons.Filled.Bookmark, Icons.Outlined.BookmarkBorder),
+    PROFILE(R.string.nav_profile, Icons.Filled.Person, Icons.Outlined.Person)
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -202,12 +204,12 @@ fun ArtevaApp(
                         Spacer(modifier = Modifier.width(12.dp))
                         Column {
                             Text(
-                                text = "ARTEVA",
+                                text = context.getString(R.string.app_name),
                                 style = MaterialTheme.typography.titleLarge,
                                 color = MaterialTheme.colorScheme.onBackground
                             )
                             Text(
-                                text = "FOLK ARTS & HERITAGE",
+                                text = context.getString(R.string.app_subtitle).uppercase(),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = extended.gold
                             )
@@ -223,6 +225,7 @@ fun ArtevaApp(
             ) {
                 ArtevaTab.entries.forEach { tab ->
                     val isSelected = selectedTab == tab
+                    val tabLabel = context.getString(tab.labelRes)
                     NavigationBarItem(
                         selected = isSelected,
                         onClick = { selectedTab = tab },
@@ -247,19 +250,19 @@ fun ArtevaApp(
                                 ) {
                                     Icon(
                                         imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
-                                        contentDescription = tab.label
+                                        contentDescription = tabLabel
                                     )
                                 }
                             } else {
                                 Icon(
                                     imageVector = if (isSelected) tab.selectedIcon else tab.unselectedIcon,
-                                    contentDescription = tab.label
+                                    contentDescription = tabLabel
                                 )
                             }
                         },
                         label = {
                             Text(
-                                text = tab.label,
+                                text = tabLabel,
                                 style = MaterialTheme.typography.labelMedium
                             )
                         }
@@ -456,6 +459,7 @@ private fun HomeTabContent(
     onOpenLearn: () -> Unit,
     onOpenQuiz: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     val featuredArts = remember { FolkArtCatalog.items.take(4) }
     val filteredArts = remember(selectedCategory, searchQuery) {
@@ -493,17 +497,17 @@ private fun HomeTabContent(
         item {
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text(
-                    text = "WELCOME TO ARTEVA",
+                    text = context.getString(R.string.welcome_eyebrow),
                     style = MaterialTheme.typography.labelMedium,
                     color = extended.gold
                 )
                 Text(
-                    text = "Discover Living Folk Arts",
+                    text = context.getString(R.string.welcome_title),
                     style = MaterialTheme.typography.displaySmall,
                     color = MaterialTheme.colorScheme.onBackground
                 )
                 Text(
-                    text = "Timeless traditions, natural pigments, and handcrafted heritage from across India.",
+                    text = context.getString(R.string.welcome_subtitle),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
@@ -536,7 +540,7 @@ private fun HomeTabContent(
                         }
                     }
                 },
-                placeholder = { Text("Search Warli, Madhubani, Odisha...") },
+                placeholder = { Text(context.getString(R.string.search_placeholder)) },
                 colors = OutlinedTextFieldDefaults.colors(
                     focusedBorderColor = extended.gold,
                     unfocusedBorderColor = extended.divider,
@@ -555,7 +559,7 @@ private fun HomeTabContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Featured Folk Arts",
+                        text = context.getString(R.string.section_featured),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -588,7 +592,7 @@ private fun HomeTabContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Browse by Category",
+                        text = context.getString(R.string.section_categories),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -637,7 +641,7 @@ private fun HomeTabContent(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Text(
-                        text = "Stories Behind the Art",
+                        text = context.getString(R.string.section_stories),
                         style = MaterialTheme.typography.headlineSmall,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -732,6 +736,7 @@ private fun FeaturedArtCarouselCard(
     onToggleSave: () -> Unit,
     onClick: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Box(
         modifier = Modifier
@@ -824,6 +829,7 @@ private fun CategoryCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Card(
         modifier = modifier.clickable(onClick = onClick),
@@ -887,6 +893,7 @@ private fun ExploreTabContent(
     onOpenLearn: () -> Unit,
     onOpenQuiz: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     val matching = remember(searchQuery) {
         if (searchQuery.isBlank()) FolkArtCatalog.items
@@ -1085,6 +1092,7 @@ private fun ProfileTabContent(
     totalCrafts: Int,
     regionCount: Int
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
 
     LazyColumn(
@@ -1203,6 +1211,7 @@ private fun StatCard(
     value: String,
     modifier: Modifier = Modifier
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Surface(
         modifier = modifier,
@@ -1231,6 +1240,7 @@ private fun StatCard(
 
 @Composable
 private fun FeaturedHeroCard(onExplore: () -> Unit) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Box(
         modifier = Modifier
@@ -1278,6 +1288,7 @@ private fun FolkArtCard(
     onToggleSave: () -> Unit,
     onClick: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Card(
         modifier = Modifier
@@ -1345,6 +1356,7 @@ private fun StoryPreviewCard(
     art: FolkArt,
     onClick: () -> Unit
 ) {
+    val context = LocalContext.current
     val extended = ArtevaThemeTokens.extendedColors
     Card(
         modifier = Modifier
