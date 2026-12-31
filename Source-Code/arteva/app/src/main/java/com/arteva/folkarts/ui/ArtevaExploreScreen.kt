@@ -24,8 +24,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.History
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilterChip
@@ -54,9 +56,12 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.arteva.folkarts.data.ArtevaFilterPresets
+import com.arteva.folkarts.data.SearchHistoryStore
 import com.arteva.folkarts.model.FolkArt
 import com.arteva.folkarts.model.FolkArtCatalog
 import com.arteva.folkarts.ui.theme.ArtevaThemeTokens
@@ -71,7 +76,17 @@ fun ArtevaExploreScreen(
     onToggleSave: (String) -> Unit,
     onSelectArt: (FolkArt) -> Unit
 ) {
+    val context = LocalContext.current
+    val historyStore = remember(context) { SearchHistoryStore(context) }
+    var recentSearches by remember { mutableStateOf(historyStore.load()) }
     val extended = ArtevaThemeTokens.extendedColors
+
+    val applySearch: (String) -> Unit = { query ->
+        onSearchChange(query)
+        if (query.trim().length >= 2) {
+            recentSearches = historyStore.record(query)
+        }
+    }
 
     val matching = remember(searchQuery, selectedCategory) {
         val query = searchQuery.trim()
@@ -191,6 +206,113 @@ fun ArtevaExploreScreen(
             }
         }
 
+        // Curated filter presets
+        item {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Filled.Tune,
+                        contentDescription = null,
+                        tint = extended.gold,
+                        modifier = Modifier.size(15.dp)
+                    )
+                    Text(
+                        text = "QUICK PRESETS",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = extended.gold
+                    )
+                }
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    items(ArtevaFilterPresets.items, key = { it.label }) { preset ->
+                        val isActive = searchQuery.equals(preset.query, ignoreCase = true) &&
+                            selectedCategory.equals(preset.category, ignoreCase = true)
+                        Surface(
+                            shape = CircleShape,
+                            color = if (isActive) MaterialTheme.colorScheme.primary else extended.goldContainer,
+                            border = BorderStroke(
+                                1.dp,
+                                if (isActive) extended.gold else extended.gold.copy(alpha = 0.45f)
+                            ),
+                            modifier = Modifier.clickable {
+                                if (isActive) {
+                                    onSearchChange("")
+                                    onSelectCategory("All")
+                                } else {
+                                    onSelectCategory(preset.category)
+                                    applySearch(preset.query)
+                                }
+                            }
+                        ) {
+                            Text(
+                                text = preset.label,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = if (isActive) MaterialTheme.colorScheme.onPrimary else MaterialTheme.colorScheme.onBackground,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp)
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
+        // Persistent recent search history
+        if (recentSearches.isNotEmpty()) {
+            item {
+                Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Row(
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(6.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Filled.History,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(15.dp)
+                            )
+                            Text(
+                                text = "RECENT SEARCHES",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                        Text(
+                            text = "Clear",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable {
+                                recentSearches = historyStore.clear()
+                            }
+                        )
+                    }
+                    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        items(recentSearches, key = { "recent-$it" }) { term ->
+                            Surface(
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.surface,
+                                border = BorderStroke(1.dp, extended.divider),
+                                modifier = Modifier.clickable { onSearchChange(term) }
+                            ) {
+                                Text(
+                                    text = term,
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 5.dp)
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+
         // Regional quick filters
         item {
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -204,7 +326,8 @@ fun ArtevaExploreScreen(
                             if (isActive) extended.gold else extended.divider
                         ),
                         modifier = Modifier.clickable {
-                            onSearchChange(if (isActive) "" else region)
+                            val next = if (isActive) "" else region
+                            applySearch(next)
                         }
                     ) {
                         Row(
