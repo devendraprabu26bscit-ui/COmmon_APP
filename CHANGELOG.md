@@ -4,6 +4,24 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [6dcc0bf] - 2026-12-31 14:57:00 IST
+
+- **Progression**: `39731e5` --> `4591a08` --> `6dcc0bf`
+- **Old Commit Hash**: `39731e5`
+- **New Commit Hash**: `6dcc0bf`
+- **Timestamp (IST)**: `2026-12-31 14:57:00 IST`
+- **Commit Message**: `feat(saved): add sorting (A-Z, Region, Category) and category filter chips`
+
+### Progression Summary
+Added SavedSortMode (A–Z, Region, Category) and category filter chips to ArtevaSavedScreen.
+Added a dedicated filtered empty state with a Show All Saved reset button while preserving the overall heritage collection metrics bar.
+
+### Keylogger Report
+No new keylogger log entries were needed beyond the ongoing session in setup/keylogger/Windows/logs/2026-12-31__13-03-01.log.
+This commit completes the fifth feature of the approved real-increment batch.
+
+---
+
 ## [39731e5] - 2026-12-31 14:56:00 IST
 
 - **Progression**: `8d3eb1d` --> `898ee07` --> `39731e5`
