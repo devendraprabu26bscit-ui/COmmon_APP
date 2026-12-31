@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">ARTEVA</string>
+    <string name="app_subtitle">ಜಾನಪದ ಕಲೆಗಳು &amp; ಪರಂಪರೆ</string>
+    <string name="app_version">1.0.0</string>
+    <string name="nav_home">ಮುಖಪುಟ</string>
+    <string name="nav_explore">ಅನ್ವೇಷಿಸಿ</string>
+    <string name="nav_saved">ಉಳಿಸಿದವು</string>
+    <string name="nav_profile">ಪ್ರೊಫೈಲ್</string>
+    <string name="welcome_eyebrow">ARTEVA ಗೆ ಸುಸ್ವಾಗತ</string>
+    <string name="welcome_title">ಜೀವಂತ ಜಾನಪದ ಕಲೆಗಳನ್ನು ಅರಿಯಿರಿ</string>
+    <string name="welcome_subtitle">ಭಾರತದಾದ್ಯಂತ ಶಾಶ್ವತ ಸಂಪ್ರದಾಯಗಳು, ನೈಸರ್ಗಿಕ ಬಣ್ಣಗಳು ಮತ್ತು ಕರಕುಶಲ ಪರಂಪರೆ.</string>
+    <string name="search_placeholder">ವಾರ್ಲಿ, ಮಧುಬನಿ, ಚನ್ನಪಟ್ಟಣ ಹುಡುಕಿ...</string>
+    <string name="section_featured">ವಿಶೇಷ ಜಾನಪದ ಕಲೆಗಳು</string>
+    <string name="section_categories">ವರ್ಗದ ಪ್ರಕಾರ ನೋಡಿ</string>
+    <string name="section_stories">ಕಲೆಯ ಹಿಂದಿನ ಕಥೆಗಳು</string>
+    <string name="section_learn">ಪರಂಪರೆ ಕಲಿಕಾ ಮಾರ್ಗದರ್ಶಿ</string>
+    <string name="section_quiz">ಜಾನಪದ ಕಲೆ ರಸಪ್ರಶ್ನೆ</string>
+    <string name="saved_title">ಉಳಿಸಿದ ಜಾನಪದ ಕಲೆಗಳು</string>
+    <string name="saved_empty_title">ನಿಮ್ಮ ಸಂಗ್ರಹ ಕಾಯುತ್ತಿದೆ</string>
+    <string name="saved_empty_body">ನಿಮ್ಮ ಆಫ್‌ಲೈನ್ ಗ್ಯಾಲರಿ ನಿರ್ಮಿಸಲು ಚಿತ್ರಕಲೆ, ನೃತ್ಯ, ಸಂಗೀತ ಅಥವಾ ಕರಕುಶಲ ಕಲೆಗಳನ್ನು ಬುಕ್‌ಮಾರ್ಕ್ ಮಾಡಿ.</string>
+    <string name="saved_empty_cta">ಕಲೆಗಳನ್ನು ಅನ್ವೇಷಿಸಿ</string>
+    <string name="settings_title">ಆದ್ಯತೆಗಳು &amp; ಸೆಟ್ಟಿಂಗ್ಸ್</string>
+    <string name="settings_appearance">ಥೀಮ್</string>
+    <string name="settings_font_size">ಅಕ್ಷರ ಗಾತ್ರ</string>
+    <string name="settings_notifications">ಸೂಚನೆಗಳು</string>
+    <string name="settings_language">ಭಾಷೆ</string>
+    <string name="settings_clear_data">ಉಳಿಸಿದ ಡೇಟಾ ತೆರವುಗೊಳಿಸಿ</string>
+</resources>

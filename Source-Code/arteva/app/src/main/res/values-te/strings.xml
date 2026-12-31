@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">ARTEVA</string>
+    <string name="app_subtitle">జానపద కళలు &amp; వారసత్వం</string>
+    <string name="app_version">1.0.0</string>
+    <string name="nav_home">హోమ్</string>
+    <string name="nav_explore">అన్వేషించండి</string>
+    <string name="nav_saved">సేవ్ చేసినవి</string>
+    <string name="nav_profile">ప్రొఫైల్</string>
+    <string name="welcome_eyebrow">ARTEVA కు స్వాగతం</string>
+    <string name="welcome_title">సజీవ జానపద కళలను తెలుసుకోండి</string>
+    <string name="welcome_subtitle">భారతదేశమంతటా కాలతీత సంప్రదాయాలు, సహజ రంగులు మరియు హస్తకళా వారసత్వం.</string>
+    <string name="search_placeholder">వార్లీ, కలంకారీ, మధుబని వెతకండి...</string>
+    <string name="section_featured">ప్రత్యేక జానపద కళలు</string>
+    <string name="section_categories">వర్గం వారీగా చూడండి</string>
+    <string name="section_stories">కళ వెనుక ఉన్న కథలు</string>
+    <string name="section_learn">వారసత్వ అభ్యాస మార్గదర్శి</string>
+    <string name="section_quiz">జానపద కళల క్విజ్</string>
+    <string name="saved_title">సేవ్ చేసిన జానపద కళలు</string>
+    <string name="saved_empty_title">మీ సేకరణ సిద్ధంగా ఉంది</string>
+    <string name="saved_empty_body">మీ ఆఫ్‌లైన్ గ్యాలరీని నిర్మించడానికి చిత్రకళ, నృత్యం, సంగీతం లేదా హస్తకళలను బుక్‌మార్క్ చేయండి.</string>
+    <string name="saved_empty_cta">కళలను అన్వేషించండి</string>
+    <string name="settings_title">ప్రాధాన్యతలు &amp; సెట్టింగ్స్</string>
+    <string name="settings_appearance">రూపం</string>
+    <string name="settings_font_size">ఫాంట్ పరిమాణం</string>
+    <string name="settings_notifications">నోటిఫికేషన్లు</string>
+    <string name="settings_language">భాష</string>
+    <string name="settings_clear_data">సేవ్ చేసిన డేటా తొలగించండి</string>
+</resources>

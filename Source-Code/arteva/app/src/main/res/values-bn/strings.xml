@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">ARTEVA</string>
+    <string name="app_subtitle">লোকশিল্প ও ঐতিহ্য</string>
+    <string name="app_version">1.0.0</string>
+    <string name="nav_home">হোম</string>
+    <string name="nav_explore">অন্বেষণ</string>
+    <string name="nav_saved">সংরক্ষিত</string>
+    <string name="nav_profile">প্রোফাইল</string>
+    <string name="welcome_eyebrow">ARTEVA-তে স্বাগতম</string>
+    <string name="welcome_title">জীবন্ত লোকশিল্প জানুন</string>
+    <string name="welcome_subtitle">সমগ্র ভারতের চিরন্তন ঐতিহ্য, প্রাকৃতিক রং এবং হস্তশিল্পের সমৃদ্ধ সংস্কৃতি।</string>
+    <string name="search_placeholder">বাউল, ছৌ, মধুবনী খুঁজুন...</string>
+    <string name="section_featured">নির্বাচিত লোকশিল্প</string>
+    <string name="section_categories">বিভাগ অনুযায়ী দেখুন</string>
+    <string name="section_stories">শিল্পের পেছনের গল্প</string>
+    <string name="section_learn">ঐতিহ্য শিক্ষা নির্দেশিকা</string>
+    <string name="section_quiz">লোকশিল্প কুইজ</string>
+    <string name="saved_title">সংরক্ষিত লোকশিল্প</string>
+    <string name="saved_empty_title">আপনার সংগ্রহ অপেক্ষা করছে</string>
+    <string name="saved_empty_body">আপনার অফলাইন গ্যালারি তৈরি করতে যেকোনো চিত্রকলা, নাচ, গান বা হস্তশিল্প বুকমার্ক করুন।</string>
+    <string name="saved_empty_cta">লোকশিল্প অন্বেষণ করুন</string>
+    <string name="settings_title">পছন্দ ও সেটিংস</string>
+    <string name="settings_appearance">থিম</string>
+    <string name="settings_font_size">ফন্টের আকার</string>
+    <string name="settings_notifications">বিজ্ঞপ্তি</string>
+    <string name="settings_language">ভাষা</string>
+    <string name="settings_clear_data">সংরক্ষিত ডেটা মুছুন</string>
+</resources>

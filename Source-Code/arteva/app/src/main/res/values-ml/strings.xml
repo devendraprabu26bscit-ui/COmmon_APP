@@ -1,0 +1,28 @@
+<resources>
+    <string name="app_name">ARTEVA</string>
+    <string name="app_subtitle">നാടോടി കലകളും പൈതൃകവും</string>
+    <string name="app_version">1.0.0</string>
+    <string name="nav_home">ഹോം</string>
+    <string name="nav_explore">കണ്ടെത്തുക</string>
+    <string name="nav_saved">സൂക്ഷിച്ചവ</string>
+    <string name="nav_profile">പ്രൊഫൈൽ</string>
+    <string name="welcome_eyebrow">ARTEVA-യിലേക്ക് സ്വാഗതം</string>
+    <string name="welcome_title">സജീവ നാടോടി കലകളെ അറിയുക</string>
+    <string name="welcome_subtitle">ഇന്ത്യയിലെമ്പാടുമുള്ള പുരാതന പാരമ്പര്യങ്ങളും പ്രകൃതിദത്ത നിറങ്ങളും കൈത്തൊഴിൽ പൈതൃകവും.</string>
+    <string name="search_placeholder">വാർലി, മധുബനി, കഥകളി തിരയുക...</string>
+    <string name="section_featured">തിരഞ്ഞെടുത്ത നാടോടി കലകൾ</string>
+    <string name="section_categories">വിഭാഗം അനുസരിച്ച് കാണുക</string>
+    <string name="section_stories">കലയ്ക്ക് പിന്നിലെ കഥകൾ</string>
+    <string name="section_learn">പൈതൃക പഠന വഴികാട്ടി</string>
+    <string name="section_quiz">നാടോടി കല ക്വിസ്</string>
+    <string name="saved_title">സൂക്ഷിച്ച നാടോടി കലകൾ</string>
+    <string name="saved_empty_title">നിങ്ങളുടെ ശേഖരം കാത്തിരിക്കുന്നു</string>
+    <string name="saved_empty_body">നിങ്ങളുടെ ഓഫ്‌ലൈൻ ഗാലറി നിർമ്മിക്കാൻ ഇഷ്ടപ്പെട്ട ചിത്രകല, നൃത്തം, സംഗീതം അല്ലെങ്കിൽ കരകൗശലങ്ങൾ ബുക്ക്‌മാർക്ക് ചെയ്യുക.</string>
+    <string name="saved_empty_cta">കലകൾ കണ്ടെത്തുക</string>
+    <string name="settings_title">ക്രമീകരണങ്ങൾ</string>
+    <string name="settings_appearance">തീം</string>
+    <string name="settings_font_size">ഫോണ്ട് വലുപ്പം</string>
+    <string name="settings_notifications">അറിയിപ്പുകൾ</string>
+    <string name="settings_language">ഭാഷ</string>
+    <string name="settings_clear_data">സൂക്ഷിച്ച ഡാറ്റ മായ്ക്കുക</string>
+</resources>
