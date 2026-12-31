@@ -4,6 +4,25 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [d92b445] - 2026-12-31 13:28:30 IST
+
+- **Progression**: `f3e2731` --> `ffdfe23` --> `d92b445`
+- **Old Commit Hash**: `f3e2731`
+- **New Commit Hash**: `d92b445`
+- **Timestamp (IST)**: `2026-12-31 13:28:30 IST`
+- **Commit Message**: `feat(explore): add persistent search history and quick filter presets`
+
+### Progression Summary
+Added SearchHistoryStore backed by SharedPreferences to persist up to 8 most-recent search queries locally with deduplication and clear support.
+Added ArtevaFilterPresets with one-tap discovery pills (Tamil Nadu Heritage, Storytelling Scrolls, Dance & Music, Handcrafted Textiles & Crafts).
+Wired both Quick Presets and Recent Searches directly into ArtevaExploreScreen and verified a clean debug APK build.
+
+### Keylogger Report
+No new keylogger log entries were needed beyond the ongoing session in setup/keylogger/Windows/logs/2026-12-31__13-03-01.log.
+This commit implements the third requested increment: persistent search history and quick filter presets.
+
+---
+
 ## [f3e2731] - 2026-12-31 13:27:00 IST
 
 - **Progression**: `dcb30c0` --> `d5baca8` --> `f3e2731`
