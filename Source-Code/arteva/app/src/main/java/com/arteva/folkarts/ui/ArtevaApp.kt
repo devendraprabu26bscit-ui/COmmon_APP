@@ -1,5 +1,6 @@
 package com.arteva.folkarts.ui
 
+import android.content.Intent
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
@@ -50,6 +51,7 @@ import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Share
 import androidx.compose.material.icons.filled.TheaterComedy
 import androidx.compose.material.icons.outlined.BookmarkBorder
 import androidx.compose.material.icons.outlined.Explore
@@ -419,6 +421,38 @@ fun ArtevaApp(
                                 )
                             }
                         }
+                    }
+                    TextButton(
+                        onClick = {
+                            val shareText = buildString {
+                                append(art.title)
+                                append(" (${art.region} • ${art.category})\n\n")
+                                if (art.storyTitle.isNotBlank()) {
+                                    append("“${art.storyTitle}”\n")
+                                }
+                                append(art.shortStory.ifBlank { art.summary })
+                                append("\n\n— Discovered on ARTEVA: Folk Arts & Heritage")
+                            }
+                            val sendIntent = Intent(Intent.ACTION_SEND).apply {
+                                action = Intent.ACTION_SEND
+                                putExtra(Intent.EXTRA_SUBJECT, art.title)
+                                putExtra(Intent.EXTRA_TEXT, shareText)
+                                type = "text/plain"
+                            }
+                            context.startActivity(Intent.createChooser(sendIntent, "Share Folk Art Story"))
+                        }
+                    ) {
+                        Icon(
+                            imageVector = Icons.Filled.Share,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(18.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = "Share Story",
+                            color = MaterialTheme.colorScheme.primary
+                        )
                     }
                 }
             },
