@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Lush Assamese spring garden backdrop -->
+    <path android:fillColor="#2D5E4E" android:pathData="M0,0h320v180h-320z" />
+    <path android:fillColor="#FAF0DC" android:fillAlpha="0.14" android:pathData="M0,126 Q160,96 320,126 L320,180 L0,180 Z" />
+    <!-- Traditional Gamosa red-and-cream rhythmic wave -->
+    <path android:strokeColor="#B84A2F" android:strokeWidth="6" android:fillColor="#00000000"
+        android:pathData="M0,148 Q40,132 80,148 T160,148 T240,148 T320,148" />
+    <!-- Kopou orchid floral arc -->
+    <path android:strokeColor="#F2D28B" android:strokeWidth="2.5" android:fillColor="#00000000"
+        android:pathData="M60,92 A100,100 0 0,1 260,92" />
+    <!-- Three joyful Bihu dancer silhouettes -->
+    <path android:fillColor="#FAF0DC" android:pathData="M96,52 A10,10 0 1,1 95.9,52 Z M96,66 L76,126 L116,126 Z" />
+    <path android:fillColor="#E0A43E" android:pathData="M160,44 A11,11 0 1,1 159.9,44 Z M160,58 L138,128 L182,128 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M224,52 A10,10 0 1,1 223.9,52 Z M224,66 L204,126 L244,126 Z" />
+    <!-- Red muga silk waist accents -->
+    <path android:fillColor="#B84A2F" android:pathData="M82,92 h28 v6 h-28 z M144,86 h32 v7 h-32 z M210,92 h28 v6 h-28 z" />
+</vector>

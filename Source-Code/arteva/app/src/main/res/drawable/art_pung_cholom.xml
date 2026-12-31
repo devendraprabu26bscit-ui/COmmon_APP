@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Manipuri twilight ochre backdrop -->
+    <path android:fillColor="#4E311E" android:pathData="M0,0h320v180h-320z" />
+    <!-- Sound burst rings -->
+    <path android:strokeColor="#F2D28B" android:strokeWidth="1.8" android:strokeAlpha="0.45" android:fillColor="#00000000"
+        android:pathData="M160,18 A72,72 0 1,1 159.9,18 Z" />
+    <path android:strokeColor="#FAF0DC" android:strokeWidth="1.2" android:strokeAlpha="0.35" android:fillColor="#00000000"
+        android:pathData="M160,30 A60,60 0 1,1 159.9,30 Z" />
+    <!-- Traditional barrel-shaped Pung drum -->
+    <path android:fillColor="#C9922E" android:pathData="M88,78 Q160,54 232,78 L232,114 Q160,138 88,114 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M88,78 A10,18 0 1,0 88,114 A10,18 0 1,0 88,78 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M232,78 A10,18 0 1,0 232,114 A10,18 0 1,0 232,78 Z" />
+    <!-- Tension cords -->
+    <path android:strokeColor="#2B1D14" android:strokeWidth="2"
+        android:pathData="M108,74 L126,120 M144,68 L162,126 M180,70 L198,122 M126,70 L108,118 M162,68 L144,124 M198,74 L180,120" />
+    <!-- Flowing white kokyet turban ribbon -->
+    <path android:strokeColor="#FFF6E6" android:strokeWidth="4" android:fillColor="#00000000"
+        android:pathData="M62,48 Q160,18 258,48" />
+</vector>

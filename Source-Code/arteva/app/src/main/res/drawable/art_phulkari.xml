@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Warm khaddar terracotta-maroon cloth backdrop -->
+    <path android:fillColor="#7D291C" android:pathData="M0,0h320v180h-320z" />
+    <!-- Phulkari geometric bagh diamonds -->
+    <path android:fillColor="#C9922E" android:pathData="M80,20 L140,90 L80,160 L20,90 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M80,44 L118,90 L80,136 L42,90 Z" />
+    <path android:fillColor="#B84A2F" android:pathData="M80,66 L98,90 L80,114 L62,90 Z" />
+    <path android:fillColor="#F2D28B" android:pathData="M160,20 L220,90 L160,160 L100,90 Z" />
+    <path android:fillColor="#2D5E4E" android:pathData="M160,44 L198,90 L160,136 L122,90 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M160,68 L178,90 L160,112 L142,90 Z" />
+    <path android:fillColor="#C9922E" android:pathData="M240,20 L300,90 L240,160 L180,90 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M240,44 L278,90 L240,136 L202,90 Z" />
+    <path android:fillColor="#B84A2F" android:pathData="M240,66 L258,90 L240,114 L222,90 Z" />
+    <!-- Stitch borders -->
+    <path android:strokeColor="#FFF6E6" android:strokeWidth="1.5" android:fillColor="#00000000"
+        android:pathData="M10,10h300v160h-300z" />
+</vector>

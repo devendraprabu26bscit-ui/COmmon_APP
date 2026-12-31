@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="320dp"
+    android:height="180dp"
+    android:viewportWidth="320"
+    android:viewportHeight="180">
+    <!-- Deep walnut-espresso lacquer backdrop -->
+    <path android:fillColor="#2B1D14" android:pathData="M0,0h320v180h-320z" />
+    <!-- Gold leaf floral frame -->
+    <path android:strokeColor="#C9922E" android:strokeWidth="2.5" android:fillColor="#00000000"
+        android:pathData="M20,16h280v148h-280z" />
+    <path android:strokeColor="#F2D28B" android:strokeWidth="1.2" android:fillColor="#00000000"
+        android:pathData="M28,24h264v132h-264z" />
+    <!-- Ornate central teardrop medallion -->
+    <path android:fillColor="#B84A2F" android:pathData="M160,34 C196,62 204,100 160,146 C116,100 124,62 160,34 Z" />
+    <path android:strokeColor="#F2D28B" android:strokeWidth="2.2" android:fillColor="#00000000"
+        android:pathData="M160,46 C184,68 190,96 160,132 C130,96 136,68 160,46 Z" />
+    <path android:fillColor="#FAF0DC" android:pathData="M160,68 A20,20 0 1,1 159.9,68 Z" />
+    <path android:fillColor="#2D5E4E" android:pathData="M160,78 A10,10 0 1,1 159.9,78 Z" />
+    <!-- Flanking chinar leaf motifs -->
+    <path android:fillColor="#C9922E" android:pathData="M78,90 L98,66 L90,90 L98,114 Z" />
+    <path android:fillColor="#C9922E" android:pathData="M242,90 L222,66 L230,90 L222,114 Z" />
+</vector>
