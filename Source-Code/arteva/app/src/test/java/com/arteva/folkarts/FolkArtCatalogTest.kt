@@ -3,6 +3,7 @@ package com.arteva.folkarts
 import com.arteva.folkarts.data.AppThemeMode
 import com.arteva.folkarts.data.ArtevaFilterPresets
 import com.arteva.folkarts.data.ArtevaSettings
+import com.arteva.folkarts.data.DailyFactCatalog
 import com.arteva.folkarts.data.FontSizeOption
 import com.arteva.folkarts.data.WorldLanguages
 import com.arteva.folkarts.model.FolkArtCatalog
@@ -14,8 +15,8 @@ import org.junit.Test
 class FolkArtCatalogTest {
 
     @Test
-    fun catalogContainsSixteenCuratedFolkArts() {
-        assertEquals(16, FolkArtCatalog.items.size)
+    fun catalogContainsTwentyOneCuratedFolkArts() {
+        assertEquals(21, FolkArtCatalog.items.size)
         val ids = FolkArtCatalog.items.map { it.id }
         assertEquals(ids.size, ids.distinct().size)
     }
@@ -26,7 +27,8 @@ class FolkArtCatalogTest {
         val required = setOf(
             "madhubani", "warli", "pattachitra", "kalamkari", "gond",
             "kolam", "therukoothu", "karagattam", "oyilattam", "thappattam",
-            "kathakali", "phad", "rogan", "baul"
+            "kathakali", "phad", "rogan", "baul",
+            "phulkari", "bihu", "papier_mache", "pung_cholom", "chhau"
         )
         assertTrue(ids.containsAll(required))
     }
@@ -54,9 +56,23 @@ class FolkArtCatalogTest {
         assertTrue(danceArts.any { it.id == "karagattam" })
         assertTrue(danceArts.any { it.id == "oyilattam" })
         assertTrue(danceArts.any { it.id == "kathakali" })
+        assertTrue(danceArts.any { it.id == "bihu" })
 
         val tamilNaduArts = FolkArtCatalog.items.filter { it.region == "Tamil Nadu" }
         assertEquals(5, tamilNaduArts.size)
+    }
+
+    @Test
+    fun dailyFactRotationWrapsCleanlyAcrossDays() {
+        assertTrue(DailyFactCatalog.facts.size >= 8)
+        assertEquals(0, DailyFactCatalog.indexForDayOfYear(1))
+        assertEquals(
+            DailyFactCatalog.indexForDayOfYear(1),
+            DailyFactCatalog.indexForDayOfYear(1 + DailyFactCatalog.facts.size)
+        )
+        val today = DailyFactCatalog.factForToday(1)
+        assertTrue(today.fact.isNotBlank())
+        assertTrue(today.detail.isNotBlank())
     }
 
     @Test
@@ -68,12 +84,12 @@ class FolkArtCatalogTest {
     }
 
     @Test
-    fun worldLanguagesIncludeEnglishTamilHindiAndRtlFlags() {
+    fun worldLanguagesIncludeIndianGlobalAndRtlFlags() {
         val all = WorldLanguages.all
         assertTrue("Expected many world languages, got ${all.size}", all.size > 50)
-        assertEquals("en", WorldLanguages.findByCode("en").code)
-        assertEquals("ta", WorldLanguages.findByCode("ta").code)
-        assertEquals("hi", WorldLanguages.findByCode("hi").code)
+        listOf("en", "ta", "hi", "ml", "te", "kn", "bn").forEach { code ->
+            assertEquals(code, WorldLanguages.findByCode(code).code)
+        }
         assertTrue(WorldLanguages.findByCode("ar").isRtl)
         assertFalse(WorldLanguages.findByCode("en").isRtl)
     }
